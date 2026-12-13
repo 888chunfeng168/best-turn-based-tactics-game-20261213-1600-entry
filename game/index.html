@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1622">
+<title>Tidewatch: Lantern Shoal — a turn-based tactics game</title>
+<meta name="description" content="Five lighthouse wardens hold the shoal against reef raiders in a complete turn-based tactics game: grid movement, terrain cover, damage forecasts, skills, status effects and a boss across three maps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1622; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<noscript><p style="color:#e9e2cf;font-family:Georgia,serif;padding:2rem">Tidewatch: Lantern Shoal needs JavaScript to light the lantern.</p></noscript>
+<canvas id="game" aria-label="Tidewatch: Lantern Shoal. A turn-based tactics game: move your five lighthouse wardens on the grid, check the damage forecast, and defeat the reef raiders on three maps."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
