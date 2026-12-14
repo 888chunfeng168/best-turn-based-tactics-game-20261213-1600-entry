@@ -227,7 +227,11 @@ export function forecast(state, attacker, defender, options = {}) {
   return {
     hit, damage, crit, notes, counter,
     lethal: damage >= defender.hp + shieldOf(defender),
-    expected: (hit / 100) * damage * (1 + crit / 100),
+    // A crit deals 1.6x damage (see resolveAttack), so it adds 60% of the
+    // base hit, not a full second hit: weight the expectation accordingly.
+    // The AI ranks plans by this number, so overstating crits skewed it
+    // toward fast-but-weak attackers over reliable heavy ones.
+    expected: (hit / 100) * damage * (1 + 0.6 * (crit / 100)),
   };
 }
 
@@ -498,6 +502,13 @@ export function planEnemyActivation(state, unit) {
         let score = fc.expected * 1.6 + groundScore;
         if (fc.lethal && fc.hit > 55) score += 14;
         if (foe.classId === 'keeper' || foe.classId === 'stormcaller') score += 2.2; // hunt the fragile
+        // Focus fire: a warden already below half health is worth finishing
+        // before the Lantern or a mend can undo the work, so raiders pile
+        // onto wounded targets instead of spreading damage evenly. The
+        // bonus scales with how hurt the target is, capped so it never
+        // outweighs a guaranteed kill elsewhere.
+        const woundShare = 1 - foe.hp / foe.maxHp;
+        if (woundShare > 0.5) score += Math.min(6, (woundShare - 0.5) * 12);
         if (fc.counter && !fc.lethal) score -= (fc.counter.hit / 100) * fc.counter.damage * 0.9;
         consider(score, { destX: x, destY: y, action: 'attack', target: foe });
       }
